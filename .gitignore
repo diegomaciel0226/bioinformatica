@@ -1,11 +1,20 @@
-cat > .gitignore <<'EOF'
+# Python y secretos
 __pycache__/
 *.pyc
 .venv/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
+# Entornos y cachés
+.conda/
+.micromamba/
+.snakemake/
+.pytest_cache/
+
+# Datos genómicos grandes (versionar muestras pequeñas solo por excepción)
 *.fastq
 *.fastq.gz
 *.fq
@@ -14,10 +23,15 @@ __pycache__/
 *.bam
 *.bai
 *.vcf.gz
+*.bcf
+*.fasta
+*.fna
 
+# Archivos generados
 **/data/raw/
 **/results/
 **/outputs/
 
-.snakemake/
-EOF
+# SO
+.DS_Store
+Thumbs.db
