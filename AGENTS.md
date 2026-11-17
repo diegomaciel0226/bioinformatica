@@ -1,19 +1,19 @@
-cat > AGENTS.md <<'EOF'
-# Programación Bioinformática
+# Instrucciones para Codex
 
-Este repositorio contiene 10 prácticas de bioinformática.
+Este repositorio contiene 10 prácticas de Programación Bioinformática.
 
 ## Entorno
-- Ubuntu en WSL2.
-- VS Code con Codex.
-- Micromamba para dependencias.
-- Docker Desktop integrado con WSL2.
+- Desarrollar en Ubuntu dentro de WSL2.
+- Usar VS Code (cliente Windows, terminal Ubuntu).
+- Usar Micromamba con el entorno `bioinfo` para herramientas científicas.
+- Docker Desktop proporciona el motor de contenedores; no instalar Docker Engine por separado dentro de WSL.
 
-## Reglas
-- Mantener cada tarea en su carpeta.
-- Documentar comandos y resultados.
-- No inventar salidas de ejecución.
-- Mantener las dependencias reproducibles.
-- No subir datasets grandes.
-- Explicar los scripts y su funcionamiento.
-EOF
+## Reglas de trabajo
+- Leer la actividad correspondiente antes de implementar cambios.
+- Mantener cada tarea en una carpeta independiente.
+- Explicar primero el plan y los comandos antes de ejecutar cambios importantes.
+- Documentar comandos, versiones, resultados reales y errores.
+- No inventar resultados, capturas ni ejecuciones.
+- Nunca añadir contraseñas, tokens ni datasets pesados a Git.
+- Actualizar las dependencias declaradas cuando se incorporen herramientas.
+- Para la práctica de Git (ramas/merge/rebase), usar un repositorio de ejercicio separado del historial principal.
