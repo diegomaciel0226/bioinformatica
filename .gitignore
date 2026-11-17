@@ -1,0 +1,23 @@
+cat > .gitignore <<'EOF'
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.vcf.gz
+
+**/data/raw/
+**/results/
+**/outputs/
+
+.snakemake/
+EOF

@@ -1,0 +1,23 @@
+
+name: bioinfo
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - python=3.11
+  - pip
+  - biopython
+  - pandas
+  - numpy
+  - matplotlib
+  - requests
+  - fastqc
+  - multiqc
+  - seqkit
+  - samtools
+  - bcftools
+  - bedtools
+  - bwa
+  - blast
