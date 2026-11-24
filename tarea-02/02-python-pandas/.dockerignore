@@ -1,0 +1,5 @@
+python-script.tar
+__pycache__/
+*.pyc
+.git/
+evidencias/
