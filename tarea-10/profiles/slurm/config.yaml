@@ -1,0 +1,6 @@
+executor: slurm
+jobs: 10
+default-resources:
+  - mem_mb=2048
+  - runtime=60
+retries: 1

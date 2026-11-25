@@ -2,17 +2,23 @@
 __pycache__/
 *.pyc
 .venv/
+venv/
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+/.aws/
 
 # Entornos y cachés
 .conda/
 .micromamba/
 .snakemake/
 .pytest_cache/
+.ipynb_checkpoints/
+.cache/
 
 # Datos genómicos grandes (versionar muestras pequeñas solo por excepción)
 *.fastq
@@ -22,10 +28,20 @@ __pycache__/
 *.sam
 *.bam
 *.bai
+*.aln
+*.cram
+*.vcf
 *.vcf.gz
 *.bcf
 *.fasta
+*.fasta.gz
 *.fna
+*.fna.gz
+*.fa
+*.fa.gz
+*.csi
+*.tbi
+!/tarea-04/config/adaptadores.fa
 
 # Archivos generados
 **/data/raw/
@@ -35,4 +51,12 @@ __pycache__/
 # SO
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
 *.tar
+
+# Materiales privados, datos y paquetes locales de auditoría
+.evidencias/
+.codex-materiales/
+/AUDITORIA_BIOINFORMATICA_03_10.zip
+/MANIFIESTO_AUDITORIA_BIOINFORMATICA_03_10.tsv
+/KIT_CODEX_BIOINFORMATICA_TAREAS_03_A_10*.zip

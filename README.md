@@ -25,3 +25,5 @@ La guía completa está en `docs/GUIA_REINSTALACION_SEGUNDA_PC.md`.
 
 ## Organización
 Cada práctica tiene su carpeta. Los datos genómicos voluminosos y entornos de ejecución no se versionan.
+
+El [estado de las prácticas 03 a 10](docs/ESTADO_TAREAS_03_10.md) reúne los resultados y las instrucciones para el aula. El [índice de entregables](entregables/README.md) identifica los PDF y ZIP disponibles en Git y las rutas locales de los originales.

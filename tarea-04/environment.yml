@@ -1,0 +1,8 @@
+name: bioinfo-t04
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - seqkit
+  - fastqc=0.13.0
+  - trimmomatic=0.41
+  - multiqc=1.35

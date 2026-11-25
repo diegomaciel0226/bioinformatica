@@ -1,0 +1,13 @@
+name: bioinfo-t07
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - bcftools=1.25
+  - samtools=1.25
+  - htslib
+  - vcftools
+  - snpeff=5.4.0c
+  - ensembl-vep=115.2
+  - pandas
+  - matplotlib-base
+  - requests

@@ -1,0 +1,12 @@
+name: bioinfo-t10
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - snakemake-minimal=9.22.0
+  - conda
+  - graphviz
+  - fastqc=0.13.0
+  - bwa=0.7.19
+  - samtools
+  - bcftools
+  - matplotlib-base

@@ -1,0 +1,39 @@
+# Extiende el Compose del commit fijado. Los nombres y volúmenes son propios de T04.
+x-proyecto: &proyecto
+  type: bind
+  source: ${BIOINFO04_PROYECTO:?}
+  target: /data/practica_fastq
+x-herramientas: &herramientas
+  type: bind
+  source: ${BIOINFO04_TOOLS:?}
+  target: ${BIOINFO04_TOOLS:?}
+  read_only: true
+x-bioinfo: &bioinfo
+  type: bind
+  source: ${BIOINFO04_BASE:?}
+  target: ${BIOINFO04_BASE:?}
+  read_only: true
+x-env: &entorno
+  PATH: "${BIOINFO04_TOOLS:?}/bin:${BIOINFO04_BASE:?}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+services:
+  mysql:
+    container_name: bioinfo04-mysql
+    image: ${BIOINFO04_DB_IMAGE:?}
+    mem_limit: 768m
+  slurmdbd:
+    container_name: bioinfo04-slurmdbd
+    image: ${BIOINFO04_SLURM_IMAGE:?}
+    mem_limit: 512m
+  slurmctld:
+    container_name: bioinfo04-slurmctld
+    image: ${BIOINFO04_SLURM_IMAGE:?}
+    mem_limit: 768m
+    environment: *entorno
+    ports: !reset []
+    volumes: [*proyecto, *herramientas, *bioinfo]
+  cpu-worker:
+    image: ${BIOINFO04_SLURM_IMAGE:?}
+    cpus: 2
+    mem_limit: 2560m
+    environment: *entorno
+    volumes: [*proyecto, *herramientas, *bioinfo]

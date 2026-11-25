@@ -1,0 +1,188 @@
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]
+REFERENCE = config["reference"]
+BWA_INDEX = [REFERENCE + "." + suffix for suffix in ("amb", "ann", "bwt", "pac", "sa")]
+PRODUCTS = [
+    "qc/{sample}_fastqc.html",
+    "qc/{sample}_fastqc.zip",
+    "alignment/{sample}.bam",
+    "alignment/{sample}.bam.bai",
+    "variants/{sample}.vcf.gz",
+    "variants/{sample}.vcf.gz.csi",
+    "statistics/{sample}_flagstat.txt",
+    "statistics/{sample}_coverage.tsv",
+    "statistics/{sample}_mapq.txt",
+    "visualizations/{sample}_coverage.png",
+    "visualizations/{sample}_variants.png",
+]
+
+wildcard_constraints:
+    sample=r"[A-Za-z0-9][A-Za-z0-9_-]*"
+
+rule all:
+    input:
+        expand(["results/" + item for item in PRODUCTS], sample=SAMPLES)
+
+rule fastqc:
+    input:
+        "data/raw/{sample}.fastq.gz"
+    output:
+        html="results/qc/{sample}_fastqc.html",
+        zip="results/qc/{sample}_fastqc.zip"
+    threads: config["fastqc_threads"]
+    resources:
+        mem_mb=512
+    conda:
+        "envs/fastqc.yaml"
+    shell:
+        "fastqc --threads {threads} --outdir results/qc {input:q}"
+
+rule bwa_index:
+    input:
+        REFERENCE
+    output:
+        BWA_INDEX
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        "bwa index {input:q}"
+
+rule fasta_index:
+    input:
+        REFERENCE
+    output:
+        REFERENCE + ".fai"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        "samtools faidx {input:q}"
+
+rule align:
+    input:
+        reads="data/raw/{sample}.fastq.gz",
+        reference=REFERENCE,
+        index=BWA_INDEX
+    output:
+        "results/alignment/{sample}.bam"
+    threads: config["alignment_threads"]
+    resources:
+        mem_mb=config["alignment_memory_mb"]
+    params:
+        sort_threads=lambda wildcards, threads: threads - 1
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        """
+        sam=$(mktemp -- {output:q}.XXXXXX)
+        trap 'rm -f -- "$sam"' EXIT
+        bwa mem -t {threads} {input.reference:q} {input.reads:q} > "$sam"
+        samtools sort -@ {params.sort_threads} -m 128M -o {output:q} "$sam"
+        """
+
+rule bam_index:
+    input:
+        "results/alignment/{sample}.bam"
+    output:
+        "results/alignment/{sample}.bam.bai"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        "samtools index {input:q} {output:q}"
+
+rule flagstat:
+    input:
+        "results/alignment/{sample}.bam"
+    output:
+        "results/statistics/{sample}_flagstat.txt"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        "samtools flagstat {input:q} > {output:q}"
+
+rule coverage:
+    input:
+        bam="results/alignment/{sample}.bam",
+        index="results/alignment/{sample}.bam.bai"
+    output:
+        "results/statistics/{sample}_coverage.tsv"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        "samtools depth -aa {input.bam:q} > {output:q}"
+
+rule mapping_quality:
+    input:
+        "results/alignment/{sample}.bam"
+    output:
+        "results/statistics/{sample}_mapq.txt"
+    threads: 1
+    resources:
+        mem_mb=512
+    conda:
+        "envs/alignment.yaml"
+    shell:
+        r"""
+        samtools view -F 2308 {input:q} | awk '
+        $5 != 255 {{n++; soma += $5; buenas += $5 >= 30}}
+        END {{
+            printf "reads_analizadas\t%d\n", n
+            printf "MAPQ_media\t%s\n", n ? sprintf("%.3f", soma/n) : "NA"
+            printf "MAPQ_ge_30\t%d\n", buenas
+        }}' > {output:q}
+        """
+
+rule call_variants:
+    input:
+        bam="results/alignment/{sample}.bam",
+        index="results/alignment/{sample}.bam.bai",
+        reference=REFERENCE,
+        reference_index=REFERENCE + ".fai"
+    output:
+        "results/variants/{sample}.vcf.gz"
+    resources:
+        mem_mb=1024
+    conda:
+        "envs/variants.yaml"
+    shell:
+        "bcftools mpileup -Ou -f {input.reference:q} -a FORMAT/DP {input.bam:q} "
+        "| bcftools call --ploidy 1 -mv -Oz -o {output:q}"
+
+rule vcf_index:
+    input:
+        "results/variants/{sample}.vcf.gz"
+    output:
+        "results/variants/{sample}.vcf.gz.csi"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/variants.yaml"
+    shell:
+        "bcftools index -c -o {output:q} {input:q}"
+
+rule visualize:
+    input:
+        depth="results/statistics/{sample}_coverage.tsv",
+        vcf="results/variants/{sample}.vcf.gz",
+        index="results/variants/{sample}.vcf.gz.csi",
+        code="scripts/visualizar.py"
+    output:
+        depth="results/visualizations/{sample}_coverage.png",
+        variants="results/visualizations/{sample}_variants.png"
+    resources:
+        mem_mb=512
+    conda:
+        "envs/visualization.yaml"
+    shell:
+        "python {input.code:q} {wildcards.sample:q} {input.depth:q} {input.vcf:q} "
+        "{output.depth:q} {output.variants:q}"

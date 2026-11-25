@@ -1,0 +1,10 @@
+name: bioinfo-t06
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - art=2016.06.05
+  - bwa
+  - samtools=1.25
+  - bcftools=1.25
+  - htslib
+  - bedtools

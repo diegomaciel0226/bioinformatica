@@ -1,0 +1,29 @@
+
+services:
+  db:
+    image: mysql:5.7
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: test_db
+
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  web:
+    build: .
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      - db
+
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:

@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+
+<body>
+    <h1>Usuarios almacenados en MySQL</h1>
+
+    <ul>
+        {% for nombre, edad in usuarios %}
+            <li>{{ nombre }} - {{ edad }} años</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

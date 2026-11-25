@@ -1,0 +1,5 @@
+samples: [muestra1, muestra2, muestra3]
+reference: data/reference/reference.fasta
+fastqc_threads: 2
+alignment_threads: 2
+alignment_memory_mb: 1024

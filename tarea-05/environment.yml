@@ -1,0 +1,8 @@
+name: bioinfo-t05
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - art=2016.06.05
+  - bwa
+  - samtools=1.25
+  - fastqc=0.13.0

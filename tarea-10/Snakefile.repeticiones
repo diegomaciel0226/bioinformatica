@@ -1,0 +1,12 @@
+rule all:
+    input:
+        expand("results/repeticiones/{sample}_rep{replicate}.conteo.txt",
+               sample=["A", "B", "C"], replicate=[1, 2])
+
+rule contar:
+    input:
+        "data/repeticiones/{sample}_rep{replicate}.txt"
+    output:
+        "results/repeticiones/{sample}_rep{replicate}.conteo.txt"
+    shell:
+        "wc -l < {input:q} > {output:q}"
