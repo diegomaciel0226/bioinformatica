@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-entrenamiento.txt
+!main.py
+!modelo.py
+!generar_datos.py
+!train.py
+!data/
+!data/viajes_sinteticos.csv
+!modelo/
+!modelo/modelo.json
+!ejemplos/
+!ejemplos/solicitud.json

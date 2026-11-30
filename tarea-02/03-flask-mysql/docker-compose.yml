@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?configura MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: test_db
+      MYSQL_USER: ${MYSQL_USER:-portafolio}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?configura MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -Nse 'SELECT COUNT(*) FROM usuarios' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  web:
+    image: ${WEB_IMAGE:-clase02-flask:local}
+    build: .
+    environment:
+      DB_USER: ${MYSQL_USER:-portafolio}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?configura MYSQL_PASSWORD}
+      DB_NAME: test_db
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5000}:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/app:ro
+volumes:
+  db_data:

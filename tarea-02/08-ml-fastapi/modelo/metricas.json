@@ -1,0 +1,20 @@
+{
+  "filas": 800,
+  "entrenamiento": 640,
+  "prueba": 160,
+  "semilla_particion": 9179,
+  "alfa": 1.0,
+  "numpy": "2.2.6",
+  "sha256_dataset": "7e5d6b9e901bcf5324e12b23e6642114b40e57284d4a796f31029bbe31cb52d4",
+  "sha256_modelo": "616dbebcad978fd6337ea395a17b336eb78f0c889400ac75be1bf9e88ace3173",
+  "ridge": {
+    "mae_minutos": 2.5309218141945777,
+    "rmse_minutos": 3.2387900749612704,
+    "r2": 0.9866956069362985
+  },
+  "base_media_entrenamiento": {
+    "mae_minutos": 23.7293125,
+    "rmse_minutos": 28.140548590956787,
+    "r2": -0.004371976871472727
+  }
+}
